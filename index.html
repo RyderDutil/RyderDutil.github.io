@@ -4,7 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light only">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
 <title>Ryder Dutil — Engineering Portfolio</title>
+<meta name="description" content="Ryder Dutil, Aerospace Engineering student at the University of Nevada, Reno and engineer at Singular Orbit. CAD and design engineering portfolio.">
+<meta property="og:title" content="Ryder Dutil — Engineering Portfolio">
+<meta property="og:description" content="Aerospace Engineering student at UNR and engineer at Singular Orbit. CAD, spacecraft, and design engineering projects.">
+<meta property="og:image" content="https://ryderdutil.github.io/images/cubesat-demo/main.jpg">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -285,7 +292,7 @@ nav {
 }
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(3, 1fr);
   gap: 1px;
   background: var(--rule);
   border: 1px solid var(--rule);
@@ -459,7 +466,89 @@ footer {
   border: 1px solid #fde68a;
 }
 
+/* Experience */
+.projects-section { border-top: 1px solid var(--rule); }
+.exp-stack { display: flex; flex-direction: column; gap: 1.5rem; }
+.exp-card {
+  background: var(--white);
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--blue-400);
+  border-radius: 10px;
+  padding: 1.75rem 2rem;
+  transition: box-shadow 0.2s;
+}
+.exp-card:hover { box-shadow: 0 4px 24px rgba(45,109,180,0.09); }
+.exp-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1.5rem; margin-bottom: 1rem; }
+.exp-role { font-size: 1.25rem; font-weight: 400; color: var(--ink); line-height: 1.25; }
+.exp-org { font-size: 13px; color: var(--blue-600); margin-top: 0.2rem; }
+.exp-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 0.35rem; flex-shrink: 0; }
+.exp-loc { font-size: 11px; color: var(--ink-4); }
+.exp-list { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+.exp-list li { font-size: 13.5px; color: var(--ink-2); line-height: 1.65; display: flex; gap: 0.6rem; }
+.exp-list li::before { content: ''; width: 5px; height: 5px; margin-top: 0.6em; background: var(--blue-200); border-radius: 50%; flex-shrink: 0; }
+
+/* Work-in-progress project */
+.wip-slot {
+  position: relative;
+  width: 100%;
+  min-height: 300px;
+  height: 100%;
+  overflow: hidden;
+  background: #f3f4f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.wip-text {
+  font-family: Impact, 'Anton', 'Haettenschweiler', 'Arial Narrow Bold', 'Arial Black', sans-serif;
+  font-size: clamp(4rem, 10vw, 7rem);
+  letter-spacing: 0.06em;
+  color: #d1d5db;
+  line-height: 1;
+}
+.btn-download.disabled {
+  background: var(--ink-4);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+.wip-pill {
+  display: inline-block;
+  font-size: 10px;
+  padding: 2px 9px;
+  border-radius: 20px;
+  background: #fef9ee;
+  color: #92600a;
+  border: 1px solid #fde68a;
+  letter-spacing: 0.06em;
+  vertical-align: middle;
+  margin-left: 0.5rem;
+}
+
+/* Phone reveal */
+.phone-reveal {
+  background: none;
+  border: 1px solid rgba(176,202,240,0.45);
+  border-radius: 6px;
+  padding: 4px 12px;
+  font-family: inherit;
+  font-size: 12px;
+  color: var(--blue-200);
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  opacity: 0.85;
+  transition: opacity 0.2s, border-color 0.2s;
+}
+.phone-reveal:hover { opacity: 1; border-color: var(--blue-200); }
+
 @media (max-width: 800px) {
+  .exp-head { flex-direction: column; gap: 0.75rem; }
+  .exp-meta { align-items: flex-start; flex-direction: row; gap: 0.75rem; align-items: center; }
+  nav { flex-direction: column; align-items: stretch; height: auto; padding: 0.6rem 1.25rem 0; }
+  .nav-logo { white-space: nowrap; }
+  .nav-links { gap: 1.25rem; overflow-x: auto; padding: 0.5rem 0 0.6rem; scrollbar-width: none; }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-links a { white-space: nowrap; }
+  .skills-grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
   nav { padding: 0 1.5rem; }
   .hero { padding: 3rem 1.5rem; }
   .hero-inner { grid-template-columns: 1fr; gap: 2rem; }
@@ -477,6 +566,7 @@ footer {
 <nav>
   <a href="#" class="nav-logo">Ryder Dutil | PORTFOLIO</a>
   <ul class="nav-links">
+    <li><a href="#experience">Experience</a></li>
     <li><a href="#projects">Projects</a></li>
     <li><a href="#skills">Skills</a></li>
     <li><a href="#certifications">Certifications</a></li>
@@ -489,20 +579,21 @@ footer {
   <div class="hero-inner">
     <div>
       <h1 class="hero-title">Ryder <span class="accent">Dutil</span></h1>
-      <p class="hero-subtitle">Aerospace &amp; Mechanical Engineering</p>
+      <p class="hero-subtitle">Aerospace Engineering</p>
       <div class="hero-chips">
-        <span class="chip">Fluids</span>
-        <span class="chip">Aerodynamics</span>
-        <span class="chip">Dynamics</span>
-        <span class="chip">SolidWorks</span>
         <span class="chip">Design Engineering</span>
+        <span class="chip">SolidWorks (CSWP)</span>
+        <span class="chip">Fluid Dynamics</span>
+        <span class="chip">Aerodynamics</span>
+        <span class="chip">Orbital Mechanics</span>
+        <span class="chip">Systems Engineering</span>
       </div>
     </div>
     <div>
-      <p class="hero-desc">Senior-standing dual-degree student at the University of Nevada, Reno pursuing BS degrees in Aerospace and Mechanical Engineering. Focus on fluid systems, aerodynamics, and structural design. Currently working at Space Ocean Corp as Assistant Deputy Director of Engineering across multiple active spacecraft programs.</p>
+      <p class="hero-desc">Senior-standing Aerospace Engineering student at the University of Nevada, Reno, focused on design engineering across fluid dynamics, aerodynamics, orbital mechanics, and rigid-body dynamics. Currently an engineer at Singular Orbit's Deep Space Logistics Services (DSLS) division, supporting a spacecraft program through its requirements and design review phases.</p>
       <div class="hero-meta">
         <div class="meta-row"><span>University</span><span class="v">University of Nevada, Reno</span></div>
-        <div class="meta-row"><span>Program</span><span class="v">BS AE + BS ME (Dual)</span></div>
+        <div class="meta-row"><span>Program</span><span class="v">BS Aerospace Engineering</span></div>
         <div class="meta-row"><span>Expected</span><span class="v">Spring 2028</span></div>
       </div>
       <a class="btn-download" href="downloads/Ryder%20Dutil%20Resume.pdf" download="Ryder Dutil Resume.pdf" style="margin-top:1.5rem;">
@@ -513,13 +604,189 @@ footer {
   </div>
 </div>
 
-<section id="projects">
+<section id="experience">
+<div class="section-wrap">
+  <div class="section-header">
+    <h2 class="section-title">Experience</h2>
+  </div>
+  <div class="section-rule"></div>
+  <div class="exp-stack">
+
+    <div class="exp-card">
+      <div class="exp-head">
+        <div>
+          <h3 class="exp-role">Engineer</h3>
+          <p class="exp-org">Singular Orbit &mdash; Deep Space Logistics Services (DSLS) &middot; Systems Engineering</p>
+        </div>
+        <div class="exp-meta">
+          <span class="cert-pill date">Jun. 2026 &ndash; Present</span>
+          <span class="exp-loc">Remote</span>
+        </div>
+      </div>
+      <ul class="exp-list">
+        <li>Prepare and compile documentation for the SRR and PDR of a 12U CubeSat mission</li>
+        <li>Contribute to system requirements development (SRD), deriving and mapping requirements from vendor and payload documentation</li>
+        <li>Contribute to payload trade studies evaluating sensor options against SRD and redundancy requirements, flagging requirement conflicts for resolution</li>
+        <li>Prepare configuration-controlled documents with document control, revision history, and approval sign-off</li>
+        <li>Built the department's first standardized trade study template, adapted from NASA systems engineering practice, with weighted scoring, sensitivity analysis, and requirements screening</li>
+      </ul>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-head">
+        <div>
+          <h3 class="exp-role">Assistant Deputy Director of Engineering</h3>
+          <p class="exp-org">Space Ocean Corp</p>
+        </div>
+        <div class="exp-meta">
+          <span class="cert-pill date">Oct. 2025 &ndash; Jun. 2026</span>
+          <span class="exp-loc">Remote</span>
+        </div>
+      </div>
+      <ul class="exp-list">
+        <li>Worked directly with the Director of Engineering on early-stage spacecraft programs</li>
+        <li>Built and iterated SolidWorks models and renders for early-stage design concepts and investor presentations</li>
+        <li>Contributed to and reviewed program documentation, including risk assessments, mission statements, CONOPS, IBDR, and the SRD, under configuration control</li>
+        <li>Coordinated component specifications with vendors, university, and technology partners</li>
+        <li>Presented program review materials to leadership and design review teams, and directed engineers on documentation deliverables</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<section id="projects" class="projects-section">
 <div class="section-wrap">
   <div class="section-header">
     <h2 class="section-title">Projects</h2>
   </div>
   <div class="section-rule"></div>
   <div class="projects-stack">
+
+    <!-- PROJECT: CUBESAT DEMO MISSION RENDER -->
+    <div class="project-card">
+      <div class="gallery-panel">
+        <div class="gallery-main" id="gm-cubesat">
+          <img src="images/cubesat-demo/main.jpg" alt="12U CubeSat Demonstration Mission Render"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="placeholder" style="display:none">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#2d6db4" stroke-width="1"><rect x="8" y="6" width="8" height="12"/><rect x="2" y="8" width="5" height="8"/><rect x="17" y="8" width="5" height="8"/></svg>
+            <p class="placeholder-text">images/cubesat-demo/main.jpg</p>
+          </div>
+        </div>
+        <div class="gallery-thumbs" id="gt-cubesat"></div>
+      </div>
+      <div class="project-info">
+        <div>
+          <h3 class="project-name">12U CubeSat Demonstration Mission Render</h3>
+          <p class="project-desc">Render of a planned 12U CubeSat demonstration mission at Space Ocean Corp, created for investor presentations. Modeled the spacecraft exterior in SolidWorks, including the deployable solar arrays and antennas, and rendered it on-orbit in SolidWorks Visualize.</p>
+        </div>
+        <div class="project-specs">
+          <div class="spec-row"><span class="spec-key">Date</span><span class="spec-val">Jun. 2026</span></div>
+          <div class="spec-row"><span class="spec-key">Software</span><span class="spec-val">SolidWorks, SolidWorks Visualize</span></div>
+          <div class="spec-row"><span class="spec-key">Role</span><span class="spec-val">Sole Modeler &amp; Renderer</span></div>
+          <div class="spec-row"><span class="spec-key">Usage</span><span class="spec-val">Investor presentations</span></div>
+        </div>
+        <div class="project-footer">
+          <div class="tags">
+            <span class="tag">SolidWorks</span><span class="tag">Visualize</span><span class="tag">12U CubeSat</span><span class="tag">Rendering</span><span class="tag">Professional</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT: AE 334 WING (WORK IN PROGRESS) -->
+    <div class="project-card">
+      <div class="gallery-panel">
+        <div class="gallery-main">
+          <div class="wip-slot">
+            <p class="wip-text">WIP</p>
+          </div>
+        </div>
+        <div class="gallery-thumbs">
+          <div class="thumb"><span class="thumb-placeholder">WIP</span></div>
+          <div class="thumb"><span class="thumb-placeholder">WIP</span></div>
+          <div class="thumb"><span class="thumb-placeholder">WIP</span></div>
+        </div>
+      </div>
+      <div class="project-info">
+        <div>
+          <h3 class="project-name">Wing Structural Design Modification <span class="wip-pill">FILES SOON</span></h3>
+          <p class="project-desc">Team project for AE 334 at UNR: redesign a wing to raise both bending and torsional stiffness by more than 10%. I owned the CAD and FEM models in SolidWorks Simulation, ran mesh convergence, and correlated the FEM results against test data. We fabricated and tested both the baseline and modified wings, and both stiffness targets were exceeded by a wide margin. CAD and FEM files are coming soon.</p>
+        </div>
+        <div class="project-specs">
+          <div class="spec-row"><span class="spec-key">Date</span><span class="spec-val">Nov. &ndash; Dec. 2026</span></div>
+          <div class="spec-row"><span class="spec-key">Requirement</span><span class="spec-val">&gt;10% bending &amp; torsional stiffness</span></div>
+          <div class="spec-row"><span class="spec-key">Torsional Stiffness</span><span class="spec-val">31.3 &rarr; 791.9 N&middot;mm/deg (+2,430%)</span></div>
+          <div class="spec-row"><span class="spec-key">Bending Stiffness</span><span class="spec-val">0.245 &rarr; 0.503 N/mm (+105%)</span></div>
+          <div class="spec-row"><span class="spec-key">Wing Mass</span><span class="spec-val">118 &rarr; 236 g</span></div>
+          <div class="spec-row"><span class="spec-key">Software</span><span class="spec-val">SolidWorks, SolidWorks Simulation</span></div>
+          <div class="spec-row"><span class="spec-key">Context</span><span class="spec-val">AE 334, UNR</span></div>
+          <div class="spec-row"><span class="spec-key">Role</span><span class="spec-val">CAD &amp; FEM Lead, 3-person team</span></div>
+        </div>
+        <div class="project-footer">
+          <div class="tags">
+            <span class="tag">SolidWorks</span><span class="tag">FEM</span><span class="tag">Mesh Convergence</span><span class="tag">Structural Testing</span><span class="tag">Aircraft Wing</span>
+          </div>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;justify-content:center;">
+            <span class="btn-download disabled">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+              CAD Files &mdash; Coming Soon
+            </span>
+            <span class="btn-download disabled">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+              FEM Results &mdash; Coming Soon
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT: LOW-RE WINGS RESEARCH SYNOPSIS -->
+    <div class="project-card">
+      <div class="gallery-panel">
+        <div class="gallery-main" id="gm-lowre">
+          <img src="images/low-re-wings/main.png" alt="Low-Re Wing Efficiency synopsis slide"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="placeholder" style="display:none">
+            <p class="placeholder-text">images/low-re-wings/main.png</p>
+          </div>
+        </div>
+        <div class="gallery-thumbs" id="gt-lowre"></div>
+      </div>
+      <div class="project-info">
+        <div>
+          <h3 class="project-name">Low-Re Wing Efficiency: Research Synopsis &amp; Improvement Plan</h3>
+          <p class="project-desc">ME 482 Aerodynamics project: a synopsis of Ananda, Sukumar &amp; Selig (2015), a wind-tunnel study of small-UAV wings at Reynolds numbers of 60,000&ndash;160,000, plus a plan to improve on it. At a matched Re of 100,000, the paper's Oswald efficiency drops from about 0.71 at AR 2 to 0.41 at AR 5, so these wings lose much of the usual payoff of a higher aspect ratio. The authors blame flow separation but never measure it directly. My plan splits e<sub>0</sub> into span loading and profile-drag rise, using XFOIL for a 2-D baseline and tripped wind-tunnel runs checked with oil flow, to find out whether the separation bubble really explains the trend. A back-of-the-envelope check shows why it matters: designing with a textbook e<sub>0</sub> of 0.8 would overpredict maximum L/D, and electric-UAV range, by about 40%.</p>
+        </div>
+        <div class="project-specs">
+          <div class="spec-row"><span class="spec-key">Date</span><span class="spec-val">Sep. &ndash; Oct. 2026</span></div>
+          <div class="spec-row"><span class="spec-key">Paper</span><span class="spec-val">Aerosp. Sci. Technol. 42 (2015)</span></div>
+          <div class="spec-row"><span class="spec-key">Reynolds Number</span><span class="spec-val">60,000 &ndash; 160,000</span></div>
+          <div class="spec-row"><span class="spec-key">Key Finding</span><span class="spec-val">e<sub>0</sub> at Re 100k: 0.71 (AR 2) &rarr; 0.41 (AR 5)</span></div>
+          <div class="spec-row"><span class="spec-key">Plan</span><span class="spec-val">6 XFOIL polars + 24 tunnel polars</span></div>
+          <div class="spec-row"><span class="spec-key">Design Impact</span><span class="spec-val">(L/D)<sub>max</sub> overpredicted ~40%</span></div>
+          <div class="spec-row"><span class="spec-key">Context</span><span class="spec-val">ME 482 Aerodynamics, UNR</span></div>
+          <div class="spec-row"><span class="spec-key">Role</span><span class="spec-val">Individual</span></div>
+        </div>
+        <div class="project-footer">
+          <div class="tags">
+            <span class="tag">Aerodynamics</span><span class="tag">Low Reynolds Number</span><span class="tag">Lifting-Line Theory</span><span class="tag">XFOIL</span><span class="tag">Research</span>
+          </div>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;justify-content:center;">
+            <a class="btn-download" href="downloads/Dutil_ME482_Low-Re_Wings_Synopsis.pdf" download>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+              Download Synopsis &amp; Slides
+            </a>
+            <a class="btn-download" href="https://doi.org/10.1016/j.ast.2014.11.016" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+              Original Paper
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <!-- PROJECT 01: SPACE OCEAN SPACECRAFT -->
     <div class="project-card">
@@ -569,7 +836,7 @@ footer {
       <div class="project-info">
         <div>
           <h3 class="project-name">Balanced Six-Sided Die Assembly</h3>
-          <p class="project-desc">Final project for ME 350: Computer-Aided Design and Manufacturing at UNR. Designed a balanced six-sided die achieving micrometer-level center-of-mass accuracy across six distinct materials (PLA, brass, steel, acrylic, wood, and aluminum) with varying densities and discrete thickness constraints. A custom MATLAB solver using multi-start optimization swept discrete thickness combinations to simultaneously satisfy moment of inertia, center-of-mass, and products of inertia tolerances. All three grading error metrics were met: CG error 0.115% (req. &lt;2%), moment error 1.495% (req. &lt;3%), and product error 0.122% (req. &lt;0.2%). Deliverables included individual part drawings for each face, an exploded assembly view, a full BOM, and verified mass properties from SolidWorks.</p>
+          <p class="project-desc">Final project for ME 350 (CAD/CAM) at UNR: design a 100 mm die built from six materials (PLA, brass, steel, acrylic, wood, and aluminum) that still balances like a uniform cube. Every material has a different density and only comes in set thicknesses, so I wrote a MATLAB multi-start optimizer that swept wall-thickness combinations against the center-of-mass, moment-of-inertia, and product-of-inertia tolerances at the same time. The final design met all three with room to spare, and I delivered a full SolidWorks drawing package with part drawings for each face, an exploded assembly, a BOM, and verified mass properties.</p>
         </div>
         <div class="project-specs">
           <div class="spec-row"><span class="spec-key">Date</span><span class="spec-val">Oct. – Dec. 2025</span></div>
@@ -656,18 +923,19 @@ footer {
       <div class="project-info">
         <div>
           <h3 class="project-name">ADA-Compliant Access Ramp</h3>
-          <p class="project-desc">Full SolidWorks model of a concrete access ramp for the DeLaMare Library at UNR, designed to ADA slope and width specifications. Modeled with independent bodies to allow selective visibility of new versus existing structure during design review.</p>
+          <p class="project-desc">Team design project at UNR: a concrete access ramp for the DeLaMare Library that meets Nevada ADA slope and landing regulations. As lead designer and primary SolidWorks modeler, I built the full model with independent bodies so new and existing structure could be shown separately during design review. The team 3D-printed a 1:18 scale prototype, presented the compliance rationale, and ran a full-lifecycle cost analysis.</p>
         </div>
         <div class="project-specs">
           <div class="spec-row"><span class="spec-key">Date</span><span class="spec-val">Jan. – May 2026</span></div>
           <div class="spec-row"><span class="spec-key">Concrete Volume</span><span class="spec-val">6.67 yd³</span></div>
           <div class="spec-row"><span class="spec-key">Software</span><span class="spec-val">SolidWorks</span></div>
           <div class="spec-row"><span class="spec-key">Context</span><span class="spec-val">Engineering Design, UNR</span></div>
-          <div class="spec-row"><span class="spec-key">Role</span><span class="spec-val">Lead Designer</span></div>
+          <div class="spec-row"><span class="spec-key">Prototype</span><span class="spec-val">3D-printed 1:18 scale model</span></div>
+          <div class="spec-row"><span class="spec-key">Role</span><span class="spec-val">Lead Designer, 4-person team</span></div>
         </div>
         <div class="project-footer">
           <div class="tags">
-            <span class="tag">SolidWorks</span><span class="tag">Structural</span><span class="tag">ADA Standards</span><span class="tag">Civil</span>
+            <span class="tag">SolidWorks</span><span class="tag">Structural</span><span class="tag">ADA Standards</span><span class="tag">Prototyping</span><span class="tag">Cost Analysis</span>
           </div>
           <a class="btn-download" href="downloads/ada-ramp-stl.zip" download>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
@@ -693,7 +961,7 @@ footer {
       <div class="project-info">
         <div>
           <h3 class="project-name">Balsa Wood Truss Bridge</h3>
-          <p class="project-desc">Designed and built a balsa wood truss bridge for a statics course project at UNR. The objective was to demonstrate structural analysis concepts through physical construction and load testing. The bridge spanned 18.5 inches and was required to support 100 lbs at midspan. At test, it held 406 lbs before failure -- more than four times the design requirement.</p>
+          <p class="project-desc">Statics project at UNR: design, analyze, and build a balsa wood truss bridge spanning 18.5 in that could carry 100 lb at midspan. I led the truss design and member analysis, and in load testing the bridge held 406 lb before failing, more than four times the requirement.</p>
         </div>
         <div class="project-specs">
           <div class="spec-row"><span class="spec-key">Date</span><span class="spec-val">Spring 2025</span></div>
@@ -728,39 +996,61 @@ footer {
   <div class="section-rule"></div>
   <div class="skills-grid">
     <div class="skill-card">
-      <p class="skill-card-label">CAD &amp; Modeling</p>
+      <p class="skill-card-label">CAD &amp; Design</p>
       <ul class="skill-list">
-        <li>SolidWorks (CSWA)</li>
-        <li>Part and assembly design</li>
-        <li>Technical drawing</li>
-        <li>Parametric modeling</li>
+        <li>SolidWorks (CSWP)</li>
+        <li>Creo, AutoCAD</li>
+        <li>Drawing packages &amp; BOMs</li>
+        <li>GD&amp;T</li>
+        <li>Rendering (SolidWorks Visualize)</li>
       </ul>
     </div>
     <div class="skill-card">
-      <p class="skill-card-label">Fluid Mechanics</p>
+      <p class="skill-card-label">Analysis &amp; Software</p>
       <ul class="skill-list">
-        <li>Internal &amp; external flow</li>
-        <li>Dimensional analysis</li>
-        <li>Bernoulli applications</li>
-        <li>Reynolds number analysis</li>
+        <li>FEA (SolidWorks Simulation)</li>
+        <li>Mesh convergence &amp; test correlation</li>
+        <li>MATLAB / Simulink</li>
+        <li>MotionGenesis</li>
+        <li>NI Multisim</li>
+      </ul>
+    </div>
+    <div class="skill-card">
+      <p class="skill-card-label">Fluids &amp; Structures</p>
+      <ul class="skill-list">
+        <li>Aerodynamics</li>
+        <li>Gas dynamics</li>
+        <li>Fluid mechanics &amp; pipe flow</li>
+        <li>Aerospace structures</li>
+        <li>Thermodynamics</li>
       </ul>
     </div>
     <div class="skill-card">
       <p class="skill-card-label">Dynamics &amp; Controls</p>
       <ul class="skill-list">
-        <li>Transfer functions</li>
-        <li>Laplace / s-domain analysis</li>
-        <li>MATLAB &amp; Simulink</li>
-        <li>Bode plots &amp; stability</li>
+        <li>Multibody &amp; rigid-body dynamics</li>
+        <li>Orbital dynamics</li>
+        <li>System dynamics &amp; controls</li>
+        <li>Electromechanical systems</li>
+      </ul>
+    </div>
+    <div class="skill-card">
+      <p class="skill-card-label">Systems Engineering</p>
+      <ul class="skill-list">
+        <li>Requirements development (SRD)</li>
+        <li>Requirements derivation &amp; mapping</li>
+        <li>SRR / PDR preparation</li>
+        <li>Trade studies</li>
+        <li>Configuration control</li>
       </ul>
     </div>
     <div class="skill-card">
       <p class="skill-card-label">Professional</p>
       <ul class="skill-list">
-        <li>Risk analysis</li>
-        <li>CONOPS authoring</li>
-        <li>Engineering documentation</li>
+        <li>Risk assessments</li>
+        <li>CONOPS development</li>
         <li>Design review presentations</li>
+        <li>Vendor &amp; partner coordination</li>
       </ul>
     </div>
   </div>
@@ -782,26 +1072,27 @@ footer {
         </svg>
       </div>
       <div class="cert-body">
-        <p class="cert-name">SOLIDWORKS CAD Design Associate</p>
+        <p class="cert-name">SOLIDWORKS Design Professional (CSWP)</p>
         <p class="cert-issuer">Dassault Syst&egrave;mes &mdash; Academic exam, University of Nevada, Reno</p>
         <div class="cert-meta">
-          <span class="cert-pill date">October 22, 2025</span>
-          <span class="cert-pill id">C-3UBPLNRJWS</span>
+          <span class="cert-pill date">October 23, 2026</span>
+          <span class="cert-pill id">C-DE5BWCSAYZ</span>
         </div>
       </div>
     </div>
 
     <div class="cert-card">
       <div class="cert-badge">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="1.5">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#2d6db4" stroke-width="1.5">
           <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
         </svg>
       </div>
       <div class="cert-body">
-        <p class="cert-name">SOLIDWORKS Professional (CSWP)</p>
-        <p class="cert-issuer">Dassault Syst&egrave;mes</p>
+        <p class="cert-name">SOLIDWORKS CAD Design Associate (CSWA)</p>
+        <p class="cert-issuer">Dassault Syst&egrave;mes &mdash; Academic exam, University of Nevada, Reno</p>
         <div class="cert-meta">
-          <span class="cert-pill pending">In progress</span>
+          <span class="cert-pill date">October 22, 2025</span>
+          <span class="cert-pill id">C-3UBPLNRJWS</span>
         </div>
       </div>
     </div>
@@ -818,14 +1109,15 @@ footer {
   <div class="section-rule"></div>
   <div class="about-grid">
     <div>
-      <div class="stat-block"><p class="stat-num">2</p><p class="stat-label">Degrees in progress</p></div>
-      <div class="stat-block"><p class="stat-num">AE</p><p class="stat-label">Primary emphasis</p></div>
+      <div class="stat-block"><p class="stat-num">BS AE</p><p class="stat-label">Aerospace Engineering</p></div>
+      <div class="stat-block"><p class="stat-num">CSWP</p><p class="stat-label">SolidWorks Professional</p></div>
       <div class="stat-block"><p class="stat-num" style="font-size:2rem;">Spring 2028</p><p class="stat-label">Expected graduation</p></div>
     </div>
     <div class="about-text">
-      <p>I'm an Aerospace and Mechanical Engineering student at the University of Nevada, Reno, pursuing a dual degree with a focus on design engineering in fluids, aerodynamics, and dynamics. Those have always been the areas that clicked for me, and they point toward the work I want to do: designing spacecraft systems or pushing aerodynamic performance on something like a racing application.</p>
-      <p>Since late 2025 I've been working at Space Ocean Corp as Assistant Deputy Director of Engineering, where I work directly with the Director of Engineering to support upcoming spacecraft programs at an early-stage aerospace startup. I've built SolidWorks models for concept visualization, drafted and presented program review materials to leadership and design review teams, directed engineers on documentation deliverables, and authored technical documents including risk assessments, CONOPS, and system requirement documents.</p>
-      <p>On the design and analysis side, I've led SolidWorks projects ranging from ADA-compliant structural design to precision mass property engineering, and written MATLAB solvers for optimization and dynamic system analysis. I hold a CSWA certification and care about getting the details right, whether that's hitting micrometer-level tolerances on an assembly or making sure the math checks out against simulation.</p>
+      <p>I'm an Aerospace Engineering student at the University of Nevada, Reno, focused on design engineering across fluid dynamics, aerodynamics, orbital mechanics, and rigid-body dynamics. Those have always been the areas that clicked for me, and they point toward the work I want to do: designing spacecraft systems or pushing aerodynamic performance.</p>
+      <p>I currently work in engineering at Singular Orbit's Deep Space Logistics Services (DSLS) division, supporting a spacecraft program through its requirements and design review phases. I've contributed to system requirements development, prepared materials for the program's SRR and PDR, derived requirements from vendor and payload documentation, and built the department's first standardized trade study template.</p>
+      <p>Before that, I was Assistant Deputy Director of Engineering at Space Ocean Corp, working directly with the Director of Engineering on early-stage spacecraft programs. I built SolidWorks models and renders for concept visualization and investor presentations, presented program review materials to leadership and design review teams, directed engineers on documentation deliverables, and contributed to technical documents including risk assessments, CONOPS, and system requirements documents.</p>
+      <p>On the design and analysis side, I've led SolidWorks projects ranging from ADA-compliant structural design to precision mass property engineering, built CAD and FEM models for an aircraft wing structural modification, and written MATLAB solvers for optimization and dynamic system analysis. I hold a CSWP certification, tutor SolidWorks on the side, and care about getting the details right, whether that's a clean assembly or making sure the math checks out against simulation.</p>
     </div>
   </div>
 </div>
@@ -833,18 +1125,33 @@ footer {
 
 <footer id="contact">
   <p class="footer-title">Let's connect.</p>
-  <p class="footer-sub">Open to internship opportunities in the Reno/Sparks area &amp; Remote.</p>
+  <p class="footer-sub">Always happy to talk spacecraft, design engineering, and new opportunities.</p>
   <div class="footer-links">
     <a href="mailto:ryderdutil@gmail.com">ryderdutil@gmail.com</a>
-    <a href="https://www.linkedin.com/in/ryderdutil" target="_blank">LinkedIn</a>
-    <a href="tel:+17329777566">+1 (732) 977-7566</a>
+    <a href="https://www.linkedin.com/in/ryderdutil" target="_blank" rel="noopener">LinkedIn</a>
+    <button type="button" class="phone-reveal" id="phone-reveal">Show phone number</button>
   </div>
-  <p class="footer-copy">Ryder Dutil | University of Nevada, Reno | AE &amp; ME</p>
+  <p class="footer-copy">Ryder Dutil | University of Nevada, Reno | Aerospace Engineering</p>
 </footer>
 
 <script>
+// Phone number is assembled only on click so scrapers reading the page source don't find it.
+(function () {
+  const btn = document.getElementById('phone-reveal');
+  if (!btn) return;
+  btn.addEventListener('click', () => {
+    const p = [[55,51,50],[57,55,55],[55,53,54,54]].map(a => String.fromCharCode(...a));
+    const link = document.createElement('a');
+    link.href = 'tel:+1' + p.join('');
+    link.textContent = '+1 (' + p[0] + ') ' + p[1] + '-' + p[2];
+    btn.replaceWith(link);
+  });
+})();
+
 const galleries = [
+  { mainId:'gm-cubesat', thumbsId:'gt-cubesat', folder:'images/cubesat-demo/', images:['main.jpg','01.jpg'], alt:'CubeSat Demonstration Mission Render' },
   { mainId:'gm-spacecraft', thumbsId:'gt-spacecraft', folder:'images/spacecraft/', images:['main.PNG','01.PNG','02.PNG','03.PNG','04.PNG'], alt:'Spacecraft Concept Render' },
+  { mainId:'gm-lowre', thumbsId:'gt-lowre', folder:'images/low-re-wings/', images:['main.png','01.png','02.png'], alt:'Low-Re Wing Efficiency' },
   { mainId:'gm-ramp',    thumbsId:'gt-ramp',    folder:'images/ada-ramp/',    images:['main.png','01.png','02.png','03.png','04.png','05.jpeg'], alt:'ADA Ramp' },
   { mainId:'gm-truss',   thumbsId:'gt-truss',   folder:'images/truss-bridge/', images:['main.png','01.png','02.png','03.png','04.jpg','05.jpg'], alt:'Truss Bridge' },
   { mainId:'gm-dice',    thumbsId:'gt-dice',    folder:'images/dice/',         images:['main.png','02.png','assembly.png','pla.png','brass.png','acrylic.png','steel.png','wood.png','aluminum.png','mass_properties.png'], alt:'3D Dice' },
